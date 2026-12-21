@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Практическое задание: Инвентарь IT-лаборатории</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.6; color: #1f2937; max-width: 820px; margin: 32px auto; padding: 0 20px; background: #f9fafb; }
+    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 28px 32px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    h1 { margin-top: 0; font-size: 24px; color: #111827; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .badge { background: #eef2ff; color: #3730a3; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+    h2 { margin-top: 24px; font-size: 18px; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; color: #111827; }
+    ol, ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    ul { margin-top: 6px; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.92em; color: #b91c1c; }
+    .note { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 12px 16px; border-radius: 6px; margin-top: 20px; font-size: 14px; }
+    .submit { background: #f0fdf4; border-left: 4px solid #22c55e; padding: 14px 18px; border-radius: 6px; margin-top: 18px; font-size: 14px; }
+    .submit h3 { margin: 0 0 8px 0; font-size: 16px; color: #166534; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Практическое задание: Инвентарь IT-лаборатории</h1>
+    <div class="meta">
+      <span class="badge">Вариант 2 · Поток 14:00</span>
+      <span class="badge">Стек: Next.js (App Router) + TypeScript + Tailwind CSS</span>
+      <span class="badge">Время: 1 – 1,5 часа</span>
+    </div>
+    <p>Бэкенд и база данных не требуются. Готовый файл с типизированными данными (<code>equipment.ts</code>) находится рядом в этом архиве — скопируйте его в <code>src/data/equipment.ts</code> вашего проекта.</p>
+
+    <h2>Уровень «3» (База)</h2>
+    <ol>
+      <li>Разверните проект на Next.js (App Router + TypeScript + Tailwind CSS).</li>
+      <li>Настройте общий <code>layout.tsx</code>: шапка с названием <strong>«Инвентарь лаборатории»</strong> и навигацией через <code>&lt;Link&gt;</code> на <strong>Каталог</strong> (<code>/</code>) и <strong>О проекте</strong> (<code>/about</code>), центрированный контейнер и футер с вашими <strong>ФИО и номером группы</strong>.</li>
+      <li>Скопируйте файл <code>equipment.ts</code> из архива в <code>src/data/equipment.ts</code>.</li>
+      <li>На главной странице <code>/</code> выведите адаптивную сетку карточек на Tailwind (1 колонка на мобильном, 2 на планшете, 3 на десктопе). Карточку вынесите в отдельный компонент с типизированными <code>props</code> (название, категория, количество, цветной бейдж статуса <code>В наличии</code> / <code>Выдано</code>, краткое описание).</li>
+      <li>Создайте страницу <code>/about</code>: краткое описание проекта, ваши ФИО и номер группы.</li>
+    </ol>
+
+    <h2>Уровень «4» (Интерактив, сортировка и роутинг)</h2>
+    <ol start="6">
+      <li>Добавьте на главную страницу интерактивную панель:
+        <ul>
+          <li>живой поиск по названию устройства;</li>
+          <li>фильтр по категории (<code>Все</code>, <code>Ноутбуки</code>, <code>Периферия</code>, <code>Сетевое</code>);</li>
+          <li>сортировку по количеству единиц (по возрастанию / по убыванию);</li>
+          <li>сообщение <strong>«Оборудование не найдено»</strong>, если список после фильтрации пуст.</li>
+        </ul>
+      </li>
+      <li>Реализуйте динамическую страницу <code>/equipment/[id]</code>:
+        <ul>
+          <li>переход по клику на карточку;</li>
+          <li>вывод всей информации об устройстве, списка характеристик (<code>specs</code>) и ссылки <strong>«← Назад к каталогу»</strong>;</li>
+          <li>корректная обработка несуществующего <code>id</code> (например, <code>/equipment/999</code> — понятная заглушка или страница 404 без падения приложения).</li>
+        </ul>
+      </li>
+    </ol>
+
+    <h2>Уровень «5» (Закладки)</h2>
+    <ol start="8">
+      <li>Добавьте на каждую карточку кнопку с <strong>иконкой звезды</strong> (SVG или символы <code>☆</code> / <code>★</code>), которая визуально меняет состояние при добавлении и удалении из закладок.</li>
+      <li>Список отмеченного оборудования должен сохраняться после перезагрузки страницы (<code>F5</code>).</li>
+      <li>В панели фильтров добавьте переключатель <strong>«Только отмеченные (N)»</strong> с актуальным счётчиком.</li>
+    </ol>
+
+    <div class="note">
+      <strong>Важно для Next.js 15+:</strong> в динамическом маршруте <code>params</code> приходит как Promise — читайте его через <code>const { id } = await params;</code> в <code>async</code>-компоненте страницы.
+    </div>
+
+    <div class="submit">
+      <h3>Формат сдачи — отчёт в задание «Экзамен» (.docx или .pdf)</h3>
+      <p style="margin-top:0;">Загрузите в задание <strong>«Экзамен»</strong> один файл отчёта (<code>.docx</code> или <code>.pdf</code>). На всех скриншотах браузера должны быть видны <strong>адресная строка</strong> (<code>localhost:3000/...</code>) и <strong>футер с вашими ФИО и номером группы</strong>.</p>
+      <ul>
+        <li><strong>Шапка отчёта:</strong> ФИО, группа, поток (14:00), набранный балл за теоретический тест в Moodle, ссылка на GitHub (при наличии).</li>
+        <li><strong>Блок на «3»:</strong> скрин дерева файлов проекта в VS Code; скрин главной <code>/</code> на широком экране (3 колонки) и на узком (1 колонка); скрин страницы <code>/about</code>; скрин кода компонента карточки (видны типизированные <code>props</code>).</li>
+        <li><strong>Блок на «4»:</strong> скрин работы поиска / фильтра и сортировки; скрин состояния «Оборудование не найдено»; скрин детальной страницы <code>/equipment/2</code>; скрин обработки несуществующего ID (<code>/equipment/999</code>); скрин кода клиентского компонента с <code>'use client'</code>.</li>
+        <li><strong>Блок на «5»:</strong> скрин карточек с активными звёздочками и включённым переключателем «Только отмеченные (N)»; скрин <code>DevTools → Application → Local Storage</code> (подтверждение сохранения после <code>F5</code>).</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
